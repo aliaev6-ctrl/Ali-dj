@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "A user-approved long-term memory entry used to personalize JARVIS responses across devices. Never stores passwords or secrets.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "content": {
+          "type": "string",
+          "description": "Memory text (1 to 500 characters)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["preference", "profile", "goal", "note"],
+          "description": "Category tag for organizing stored memories."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "content", "category", "createdAt", "updatedAt"]
+    },
+    "SyncedConversation": {
+      "title": "SyncedConversation",
+      "description": "Cloud-synced conversation metadata belonging to a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title (1 to 120 characters)."
+        },
+        "languageCode": {
+          "type": "string",
+          "description": "Detected or selected language code (1 to 16 characters)."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Preview of the latest message (0 to 200 characters)."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of messages in the conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "languageCode", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "SyncedMessage": {
+      "title": "SyncedMessage",
+      "description": "A single message turn within a cloud-synced conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message speaker role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message body (1 to 16000 characters)."
+        },
+        "languageCode": {
+          "type": "string",
+          "description": "Detected language code for the message."
+        },
+        "voiceInput": {
+          "type": "boolean",
+          "description": "Whether the message originated from voice recognition."
+        },
+        "engineId": {
+          "type": "string",
+          "description": "Identifier of the AI engine that processed the turn."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "conversationId", "role", "content", "languageCode", "voiceInput", "engineId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Private per-user long-term memories for JARVIS."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/SyncedConversation" },
+      "description": "Private per-user cloud-synced conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SyncedMessage" },
+      "description": "Private per-user messages belonging to a cloud-synced conversation."
+    }
+  }
+}

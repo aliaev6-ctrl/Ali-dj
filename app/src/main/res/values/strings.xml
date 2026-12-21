@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">JARVIS AI</string>
+    <string name="cd_jarvis_core">JARVIS AI Arc Reactor Core</string>
+    <string name="cd_microphone_button">Voice Input Microphone</string>
+    <string name="cd_send_message">Send message</string>
+    <string name="cd_play_voice">Speak response</string>
+    <string name="cd_stop_voice">Stop speaking</string>
+    <string name="cd_copy_message">Copy message</string>
+    <string name="cd_new_conversation">New conversation</string>
+    <string name="cd_delete_conversation">Delete conversation</string>
+    <string name="cd_search_history">Search conversations</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_startup_bg">Holographic startup grid backdrop</string>
+    <string name="cd_language_switch">Switch language</string>
+</resources>
